@@ -271,7 +271,6 @@
       corner-shape: superellipse(1.6);
       touch-action: manipulation;
     }
-    .cards:not(.wide) article.card { touch-action: none; }
     article.card {
       display: flex;
       flex-direction: column;
@@ -763,13 +762,7 @@
         active: false,
         mode: null,
         downX: 0,
-        downY: 0,
-        lastX: 0,
-        lastY: 0,
-        lastT: 0,
-        scrollV: 0,
-        scroller: null,
-        scrollStart: 0
+        downY: 0
       };
       cards.push(st);
 
@@ -795,13 +788,6 @@
         st.active = false;
         if (shine) shine.style.opacity = "0";
       }
-      function scrollableRow() {
-        const row = el.closest("[data-hrow]");
-        if (!row) return null;
-        const scroller = row.querySelector(".cards, .indicators");
-        if (!scroller || scroller.scrollWidth - scroller.clientWidth <= 2) return null;
-        return scroller;
-      }
 
       el.addEventListener("pointerenter", (e) => {
         if (reduce || e.pointerType !== "mouse") return;
@@ -815,15 +801,9 @@
           aim(e.clientX, e.clientY);
           return;
         }
-        st.mode = "follow";
+        st.mode = "press";
         st.downX = e.clientX;
         st.downY = e.clientY;
-        st.lastX = e.clientX;
-        st.lastY = e.clientY;
-        st.lastT = performance.now();
-        st.scrollV = 0;
-        st.scroller = scrollableRow();
-        st.scrollStart = st.scroller ? st.scroller.scrollLeft : 0;
         st.active = true;
         aim(e.clientX, e.clientY);
       });
@@ -834,45 +814,14 @@
           aim(e.clientX, e.clientY);
           return;
         }
-        if (st.mode === "scroll") {
-          if (st.scroller) {
-            const now = performance.now();
-            const ddx = e.clientX - st.lastX;
-            st.scrollV = ddx / Math.max(8, now - st.lastT);
-            st.lastT = now;
-            st.lastX = e.clientX;
-            st.scroller.scrollLeft -= ddx;
-          }
-          return;
-        }
-        if (st.mode === "page") {
-          window.scrollBy(0, st.lastY - e.clientY);
-          st.lastY = e.clientY;
-          return;
-        }
-        if (st.mode !== "follow") return;
+        if (st.mode !== "press") return;
         const dx = e.clientX - st.downX;
         const dy = e.clientY - st.downY;
-        const horizontal = Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.15;
-        if (st.scroller && horizontal) {
+        if (Math.hypot(dx, dy) > 10) {
           st.mode = "scroll";
-          st.scroller.scrollLeft -= dx;
-          st.lastX = e.clientX;
-          st.lastT = performance.now();
-          st.scrollV = 0;
           rest();
           return;
         }
-        if (Math.abs(dy) > 64 && Math.abs(dy) > Math.abs(dx) * 1.35) {
-          st.mode = "page";
-          rest();
-          window.scrollBy(0, st.lastY - e.clientY);
-          st.lastY = e.clientY;
-          return;
-        }
-        st.lastX = e.clientX;
-        st.lastY = e.clientY;
-        st.active = true;
         aim(e.clientX, e.clientY);
       });
       function endTouch() {
@@ -881,17 +830,6 @@
       }
       el.addEventListener("pointerup", (e) => {
         if (e.pointerType === "mouse") return;
-        if (st.mode === "scroll" && st.scroller && Math.abs(st.scrollV) > 0.05) {
-          const scroller = st.scroller;
-          let v = -st.scrollV;
-          const step = () => {
-            if (Math.abs(v) < 0.02) return;
-            scroller.scrollLeft += v * 16;
-            v *= 0.9;
-            requestAnimationFrame(step);
-          };
-          requestAnimationFrame(step);
-        }
         endTouch();
       });
       el.addEventListener("pointercancel", endTouch);
