@@ -229,7 +229,7 @@
       border: 1px solid var(--glass-border);
     }
     nav.sections a:hover { color: var(--accent); }
-    section.block, .archive { scroll-margin-top: 96px; }
+    section.block { scroll-margin-top: 96px; }
     section.block { padding: 36px 0 4px; }
     section.block h2 {
       font-family: var(--font-serif);
@@ -238,22 +238,46 @@
       letter-spacing: 0.08em;
       margin: 0 0 18px;
     }
-    .cards {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-      perspective: 1100px;
+    .hrow { min-width: 0; }
+    .cards, .indicators {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: stretch;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      overscroll-behavior-x: contain;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: color-mix(in srgb, var(--accent) 42%, transparent) transparent;
     }
-    .cards.wide { grid-template-columns: 1fr; }
+    .cards { gap: 20px; padding: 14px 2px 6px; }
+    .cards::-webkit-scrollbar, .indicators::-webkit-scrollbar { height: 8px; }
+    .cards > .tilt-wrap {
+      flex: 0 0 clamp(260px, 82%, 500px);
+      scroll-snap-align: start;
+      display: flex;
+      min-width: 0;
+    }
+    .cards.wide {
+      display: block;
+      overflow: visible;
+      scroll-snap-type: none;
+      padding: 0;
+    }
+    .cards.wide > .tilt-wrap { display: block; width: 100%; flex: none; }
     .tilt-wrap { perspective: 1100px; }
     article.card, .metric, a.weather {
       border-radius: var(--radius);
       corner-shape: superellipse(1.6);
+      touch-action: manipulation;
     }
+    .cards:not(.wide) article.card { touch-action: none; }
     article.card {
       display: flex;
       flex-direction: column;
+      width: 100%;
       min-height: 100%;
+      height: 100%;
       overflow: hidden;
       position: relative;
       transform-style: preserve-3d;
@@ -304,11 +328,10 @@
     }
     a { color: var(--teal); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--teal) 35%, transparent); }
     a:hover { border-bottom-color: var(--teal); }
-    .indicators {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin-bottom: 18px;
+    .indicators { gap: 16px; margin-bottom: 0; padding: 4px 2px 6px; }
+    .indicators > .metric {
+      flex: 0 0 clamp(220px, 74%, 320px);
+      scroll-snap-align: start;
     }
     .metric { padding: 18px; min-height: 128px; }
     .metric .name { font-size: 12px; letter-spacing: 0.06em; color: var(--muted); line-height: 1.45; }
@@ -336,21 +359,28 @@
       border-bottom: 1px solid color-mix(in srgb, var(--teal) 35%, transparent);
     }
     .metric a.src:hover { border-bottom-color: var(--teal); }
-    .archive { padding: 36px 0 28px; }
-    .archive h2 { font-family: var(--font-serif); font-size: 24px; letter-spacing: 0.08em; margin: 0 0 16px; }
-    .dates { display: flex; flex-wrap: wrap; gap: 10px; }
-    .dates a, .dates span {
-      border: 1px solid var(--glass-border);
-      padding: 8px 14px;
-      color: var(--ink-soft);
-      font-size: 14px;
-      background: var(--glass);
-      backdrop-filter: blur(16px) saturate(1.3);
-      -webkit-backdrop-filter: blur(16px) saturate(1.3);
-      border-radius: 12px;
-      text-decoration: none;
+    .hrow-bar {
+      position: relative;
+      height: 3px;
+      width: min(168px, 46%);
+      margin: 10px auto 2px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--ink) 14%, transparent);
+      overflow: hidden;
     }
-    .dates .now { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, var(--glass-border)); }
+    .hrow-bar[hidden] { display: none; }
+    .hrow-bar > span {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--accent), var(--teal));
+    }
+    @media (pointer: coarse) {
+      .cards, .indicators { scrollbar-width: none; }
+      .cards::-webkit-scrollbar, .indicators::-webkit-scrollbar { display: none; }
+    }
     footer.foot {
       margin: 8px auto 48px;
       width: min(1080px, calc(100% - 40px));
@@ -367,7 +397,7 @@
     }
     footer strong { color: var(--ink-soft); font-weight: 500; }
     @media (max-width: 800px) {
-      .hero, .cards, .indicators { grid-template-columns: 1fr; }
+      .hero { grid-template-columns: 1fr; }
       .clock-time { font-size: 72px; }
       .wrap, header.top, footer.foot { width: calc(100% - 28px); }
     }
@@ -414,11 +444,11 @@
       <a href="#gh">GitHub 开源</a>
       <a href="#x">X 热点</a>
       <a href="#job">就业趋势</a>
-      <a href="#archive">往期</a>
     </nav>
 
     <section class="block" id="ai">
       <h2>AI 学术</h2>
+      <div class="hrow" data-hrow>
       <div class="cards">
         <div class="tilt-wrap">
           <article class="card glass" data-tilt>
@@ -447,10 +477,13 @@
           </article>
         </div>
       </div>
+      <div class="hrow-bar" hidden aria-hidden="true"><span></span></div>
+      </div>
     </section>
 
     <section class="block" id="conf">
       <h2>计算机顶会风向</h2>
+      <div class="hrow" data-hrow>
       <div class="cards">
         <div class="tilt-wrap">
           <article class="card glass" data-tilt>
@@ -482,10 +515,13 @@
           </article>
         </div>
       </div>
+      <div class="hrow-bar" hidden aria-hidden="true"><span></span></div>
+      </div>
     </section>
 
     <section class="block" id="gh">
       <h2>GitHub 开源</h2>
+      <div class="hrow" data-hrow>
       <div class="cards">
         <div class="tilt-wrap">
           <article class="card glass" data-tilt>
@@ -514,6 +550,8 @@
           </article>
         </div>
       </div>
+      <div class="hrow-bar" hidden aria-hidden="true"><span></span></div>
+      </div>
     </section>
 
     <section class="block" id="x">
@@ -537,6 +575,7 @@
 
     <section class="block" id="job">
       <h2>就业趋势与指标</h2>
+      <div class="hrow" data-hrow>
       <div class="indicators">
         <div class="metric glass">
           <div class="name">2026届高校毕业生规模</div>
@@ -557,6 +596,8 @@
           <a class="src" href="https://www.thepaper.cn/newsDetail_forward_34503433" target="_blank" rel="noopener">澎湃新闻（报道统计局发布）</a>
         </div>
       </div>
+      <div class="hrow-bar" hidden aria-hidden="true"><span></span></div>
+      </div>
       <div class="cards wide">
         <div class="tilt-wrap">
           <article class="card glass" data-tilt>
@@ -576,21 +617,9 @@
         </div>
       </div>
     </section>
-
-    <section class="archive" id="archive">
-      <h2>往期简报</h2>
-      <div class="dates">
-        <span class="now">2026.11.29 本期</span>
-        <a href="#archive">2026.11.26</a>
-        <a href="#archive">2026.11.23</a>
-        <a href="#archive">2026.11.20</a>
-        <a href="#archive">2026.11.17</a>
-      </div>
-    </section>
   </div>
 
   <footer class="foot glass">
-    <div>今日浏览 <strong id="today-views">—</strong> 次</div>
     <div>TiAmif 简报</div>
   </footer>
 
@@ -692,33 +721,30 @@
     }
     loadWeather();
 
-    async function loadViews() {
-      const el = document.getElementById("today-views");
-      const day = new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
-      const key = "tiamif-" + day;
-      const apis = [
-        "https://api.counterapi.dev/v1/tiamif-briefing/" + key + "/up",
-        "https://api.counterapi.dev/v2/tiamif-briefing/" + key + "/up"
-      ];
-      for (const url of apis) {
-        try {
-          const res = await fetch(url);
-          if (!res.ok) continue;
-          const data = await res.json();
-          const n = data.count ?? data.value ?? (data.data && (data.data.up_count || data.data.count));
-          if (typeof n === "number") { el.textContent = n; return; }
-        } catch (e) {}
-      }
-      try {
-        const res = await fetch("https://finicounter.vercel.app/json?name=" + encodeURIComponent(key));
-        const data = await res.json();
-        if (typeof data.views === "number") { el.textContent = data.views; return; }
-      } catch (e) {}
-      el.textContent = "—";
-    }
-    loadViews();
+    document.querySelectorAll("[data-hrow]").forEach((row) => {
+      const scroller = row.querySelector(".cards, .indicators");
+      const bar = row.querySelector(".hrow-bar");
+      const thumb = bar ? bar.querySelector("span") : null;
+      if (!scroller || !bar || !thumb) return;
+      const update = () => {
+        const max = scroller.scrollWidth - scroller.clientWidth;
+        if (max <= 2) {
+          bar.hidden = true;
+          return;
+        }
+        bar.hidden = false;
+        const widthPct = Math.max((scroller.clientWidth / scroller.scrollWidth) * 100, 14);
+        const travel = Math.max(0, 100 - widthPct);
+        thumb.style.width = widthPct + "%";
+        thumb.style.left = ((scroller.scrollLeft / max) * travel) + "%";
+      };
+      scroller.addEventListener("scroll", update, { passive: true });
+      if (window.ResizeObserver) new ResizeObserver(update).observe(scroller);
+      window.addEventListener("resize", update);
+      update();
+    });
 
-    /* ---- spring tilt ---- */
+    /* ---- spring tilt: the point under the pointer lifts toward the viewer ---- */
     const cards = [];
     function springStep(p, v, t, k, d, dt) {
       const a = (t - p) * k - v * d;
@@ -735,20 +761,27 @@
         tx: 0, ty: 0, tz: 0, ts: 1,
         k: 180, d: 14,
         active: false,
-        touchTimer: 0,
-        armed: false
+        mode: null,
+        downX: 0,
+        downY: 0,
+        lastX: 0,
+        lastY: 0,
+        lastT: 0,
+        scrollV: 0,
+        scroller: null,
+        scrollStart: 0
       };
       cards.push(st);
 
-      const max = 9;
+      const amp = 12;
       function aim(clientX, clientY) {
         const r = el.getBoundingClientRect();
-        const px = Math.min(1, Math.max(0, (clientX - r.left) / r.width));
-        const py = Math.min(1, Math.max(0, (clientY - r.top) / r.height));
-        st.tx = (0.5 - py) * (max * 2);
-        st.ty = (px - 0.5) * (max * 2);
-        st.tz = 14;
-        st.ts = 1.015;
+        const px = Math.min(1, Math.max(0, (clientX - r.left) / Math.max(1, r.width)));
+        const py = Math.min(1, Math.max(0, (clientY - r.top) / Math.max(1, r.height)));
+        st.tx = (py - 0.5) * (amp * 2);
+        st.ty = (0.5 - px) * (amp * 2);
+        st.tz = 8;
+        st.ts = 1.008;
         st.k = 220;
         st.d = 16;
         if (shine) {
@@ -760,43 +793,112 @@
         st.tx = 0; st.ty = 0; st.tz = 0; st.ts = 1;
         st.k = 160; st.d = 10;
         st.active = false;
-        st.armed = false;
         if (shine) shine.style.opacity = "0";
+      }
+      function scrollableRow() {
+        const row = el.closest("[data-hrow]");
+        if (!row) return null;
+        const scroller = row.querySelector(".cards, .indicators");
+        if (!scroller || scroller.scrollWidth - scroller.clientWidth <= 2) return null;
+        return scroller;
       }
 
       el.addEventListener("pointerenter", (e) => {
-        if (e.pointerType === "mouse" && !reduce) { st.active = true; aim(e.clientX, e.clientY); }
+        if (reduce || e.pointerType !== "mouse") return;
+        st.active = true;
+        aim(e.clientX, e.clientY);
+      });
+      el.addEventListener("pointerdown", (e) => {
+        if (reduce) return;
+        if (e.pointerType === "mouse") {
+          st.active = true;
+          aim(e.clientX, e.clientY);
+          return;
+        }
+        st.mode = "follow";
+        st.downX = e.clientX;
+        st.downY = e.clientY;
+        st.lastX = e.clientX;
+        st.lastY = e.clientY;
+        st.lastT = performance.now();
+        st.scrollV = 0;
+        st.scroller = scrollableRow();
+        st.scrollStart = st.scroller ? st.scroller.scrollLeft : 0;
+        st.active = true;
+        aim(e.clientX, e.clientY);
       });
       el.addEventListener("pointermove", (e) => {
         if (reduce) return;
-        if (e.pointerType === "mouse" || st.armed) {
+        if (e.pointerType === "mouse") {
           st.active = true;
           aim(e.clientX, e.clientY);
+          return;
         }
-      });
-      el.addEventListener("pointerleave", rest);
-      el.addEventListener("pointerdown", (e) => {
-        if (reduce) return;
-        if (e.pointerType === "mouse") { st.active = true; aim(e.clientX, e.clientY); return; }
-        const x = e.clientX, y = e.clientY;
-        clearTimeout(st.touchTimer);
-        st.touchTimer = setTimeout(() => {
-          st.armed = true; st.active = true; aim(x, y);
-        }, 180);
-      });
-      el.addEventListener("pointerup", (e) => {
-        clearTimeout(st.touchTimer);
-        if (e.pointerType !== "mouse") {
-          if (!st.armed && !reduce) {
-            st.active = true;
-            aim(e.clientX, e.clientY);
-            setTimeout(rest, 320);
-          } else {
-            rest();
+        if (st.mode === "scroll") {
+          if (st.scroller) {
+            const now = performance.now();
+            const ddx = e.clientX - st.lastX;
+            st.scrollV = ddx / Math.max(8, now - st.lastT);
+            st.lastT = now;
+            st.lastX = e.clientX;
+            st.scroller.scrollLeft -= ddx;
           }
+          return;
         }
+        if (st.mode === "page") {
+          window.scrollBy(0, st.lastY - e.clientY);
+          st.lastY = e.clientY;
+          return;
+        }
+        if (st.mode !== "follow") return;
+        const dx = e.clientX - st.downX;
+        const dy = e.clientY - st.downY;
+        const horizontal = Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.15;
+        if (st.scroller && horizontal) {
+          st.mode = "scroll";
+          st.scroller.scrollLeft -= dx;
+          st.lastX = e.clientX;
+          st.lastT = performance.now();
+          st.scrollV = 0;
+          rest();
+          return;
+        }
+        if (Math.abs(dy) > 64 && Math.abs(dy) > Math.abs(dx) * 1.35) {
+          st.mode = "page";
+          rest();
+          window.scrollBy(0, st.lastY - e.clientY);
+          st.lastY = e.clientY;
+          return;
+        }
+        st.lastX = e.clientX;
+        st.lastY = e.clientY;
+        st.active = true;
+        aim(e.clientX, e.clientY);
       });
-      el.addEventListener("pointercancel", () => { clearTimeout(st.touchTimer); rest(); });
+      function endTouch() {
+        st.mode = null;
+        rest();
+      }
+      el.addEventListener("pointerup", (e) => {
+        if (e.pointerType === "mouse") return;
+        if (st.mode === "scroll" && st.scroller && Math.abs(st.scrollV) > 0.05) {
+          const scroller = st.scroller;
+          let v = -st.scrollV;
+          const step = () => {
+            if (Math.abs(v) < 0.02) return;
+            scroller.scrollLeft += v * 16;
+            v *= 0.9;
+            requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        }
+        endTouch();
+      });
+      el.addEventListener("pointercancel", endTouch);
+      el.addEventListener("pointerleave", (e) => {
+        if (e.pointerType && e.pointerType !== "mouse") return;
+        endTouch();
+      });
     });
 
     const canvas = document.getElementById("bg");
