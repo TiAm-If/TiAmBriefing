@@ -447,12 +447,12 @@
         <div class="tilt-wrap">
           <article class="card glass" data-tilt>
             <div class="shine"></div>
-            <div class="cover"><img src="covers/fp64-emulation.jpg" alt="论文图：Blackwell GPU 上低精度方案与原生 FP64 的耗时对比" /></div>
+            <div class="cover"><img src="covers/pqcmigrate-bench.jpg" alt="论文图：两个模型在 22 项后量子迁移任务上的评分" /></div>
             <div class="body">
-              <h3>用低精度 Tensor Core 模拟 FP64，B300 上最高约快 83 倍</h3>
-              <p>ETH Zurich 的 Mazumder、Calotoiu 与 Hoefler 把 Ozaki II 一类方案写成统一的组合优化问题：用尽量少的低精度 GEMM，在现有 GPU 格式上模拟 FP64 矩阵乘。论文给出新的 FP6 方案、GEMM 次数更少的 FP8 方案，以及在所述范围内 GEMM 次数最少的 FP4 方案。他们在三款 Blackwell GPU 上实现后，INT8、FP8、FP4 方案都快于原生 FP64，B300 上最高约 83 倍。这对科学计算在 AI 芯片上的可行性有直接意义。</p>
+              <h3>PQCMigrate-Bench：智能体做真实后量子迁移，最强约解出 55%</h3>
+              <p>路易斯安那州立大学与肯塔基大学团队提出 PQCMigrate-Bench：从 17 个开源仓库、9 种语言里抽出 22 项真实后量子密码（PQC）迁移任务，覆盖绑定已有 PQC 库、扩展协议与密钥格式，以及协议重设计；评测时还需与仍用经典算法的对端保持兼容。在 ReAct 式智能体设定下，GLM 5.3 Flash 解出 50% 任务，GPT-6.2 Sol 解出 55%；按密钥生成、封装等组件拆开后，GPT-6.2 Sol 通过全部组件测试的比例为 67%。基准与评测脚手架已公开。这把「智能体能不能改生产级密码学代码」变成可复现的学术问题，也紧扣各国加速 PQC 迁移的政策节奏。</p>
               <div class="links">
-                <a href="https://arxiv.org/abs/2609.37693" target="_blank" rel="noopener">arXiv:2609.37693</a>
+                <a href="https://arxiv.org/abs/2612.06106" target="_blank" rel="noopener">arXiv:2612.06106</a>
               </div>
             </div>
           </article>
@@ -460,14 +460,14 @@
         <div class="tilt-wrap">
           <article class="card glass" data-tilt>
             <div class="shine"></div>
-            <div class="cover"><img src="covers/harbor-adapters.jpg" alt="Harbor Adapters 论文图：多个基准接到统一评测" /></div>
+            <div class="cover"><img src="covers/cellgemma.jpg" alt="CellGemma 官方配图" /></div>
             <div class="body">
-              <h3>Harbor 把 80 余个智能体基准接到统一评测，最强模型只解出 15.6%</h3>
-              <p>微软研究院等团队在 NeurIPS 2026 发表 Harbor Adapters：为 80 余个智能体基准编写适配器，使不同智能体可在同一套设施上评测，并在 54 个基准上对前沿模型做了大规模对照。他们还整理出 100 道更难、更多样的 Harbor-Mix 任务；论文称目前最强模型只解出其中 15.6%。适配器、结果和数据集已开源。这说明「智能体到底能不能把任务做完」正在变成和刷单项榜同样重要的学术问题。</p>
+              <h3>DeepMind 开源 CellGemma：在单卡上预测细胞对治疗的反应</h3>
+              <p>Google DeepMind 发布面向生物学的开源基础模型 CellGemma（基于 Gemma 4 E4B），用于预测人体细胞对药物、细胞因子、CRISPR 编辑和临床处理的反应；官方称其足够轻量，可在单张工作站 GPU 上运行，并在合作实验室验证中帮助找到能让耐药肿瘤细胞对 CAR-T 更敏感的候选药物。模型权重已在 Hugging Face 提供，仅供研究、预测仍需实验复核。它代表「开源小模型 + 垂直科学」而不是只卷通用对话榜。</p>
               <div class="links">
-                <a href="https://www.microsoft.com/en-us/research/publication/harbor-adapters-and-harbor-mix-infrastructure-and-a-curated-meta-dataset-for-large-scale-agentic-evaluation/" target="_blank" rel="noopener">微软研究院论文页</a>
-                <a href="https://arxiv.org/abs/2609.04298" target="_blank" rel="noopener">arXiv:2609.04298</a>
-                <a href="https://github.com/harbor-framework/adapters" target="_blank" rel="noopener">GitHub：harbor-framework/adapters</a>
+                <a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/" target="_blank" rel="noopener">Google 博客：CellGemma</a>
+                <a href="https://deepmind.google/models/gemma/cellgemma/" target="_blank" rel="noopener">DeepMind：CellGemma</a>
+                <a href="https://huggingface.co/google/cellgemma-e4b" target="_blank" rel="noopener">Hugging Face：google/cellgemma-e4b</a>
               </div>
             </div>
           </article>
@@ -486,8 +486,8 @@
             <div class="shine"></div>
             <div class="cover"><img src="covers/neurips-2026.jpg" alt="NeurIPS 官方标志" /></div>
             <div class="body">
-              <h3>NeurIPS 2026 将于 12 月 6–12 日在悉尼举行</h3>
-              <p>第 40 届 NeurIPS 主会场在悉尼，时间为 2026 年 12 月 6 日至 12 日，并在亚特兰大和巴黎设有分会场。官网已完成论文位置分配，并开放作者注册。对关注智能体、评测与生成模型的读者，这是本月最值得跟的计算机顶会日程。</p>
+              <h3>NeurIPS 2026 将于 12 月 6–12 日在悉尼开幕</h3>
+              <p>第 40 届 NeurIPS 主会场在悉尼，时间为 2026 年 12 月 6 日至 12 日，并在亚特兰大和巴黎设有分会场。官网已完成论文位置分配。对本期读者而言，会期已到门口：智能体评测、可靠任务完成与生成模型仍是最值得跟的议程。</p>
               <div class="links">
                 <a href="https://neurips.cc/Conferences/2026" target="_blank" rel="noopener">NeurIPS 2026 官网</a>
               </div>
@@ -497,14 +497,14 @@
         <div class="tilt-wrap">
           <article class="card glass" data-tilt>
             <div class="shine"></div>
-            <div class="cover"><img src="covers/harbor-eval.jpg" alt="Harbor 论文中的智能体评测结果图" /></div>
+            <div class="cover"><img src="covers/pqc-agenda.jpg" alt="论文图：PQCMigrate-Bench 的任务构建与评分流程" /></div>
             <div class="body">
-              <h3>智能体评测基础设施，成为本届可见的一条主线</h3>
-              <p>在即将开幕的 NeurIPS 2026 中，除模型本身外，如何可靠评测智能体也占据显眼位置。Harbor Adapters 把 80 余个基准接到统一接口，并给出更难的 Harbor-Mix 任务集；官方评测与数据集方向里，也常见面向任务完成度、可靠性与鲁棒性的工作。对想做系统或应用的学生来说，读懂评测协议，往往比只看榜首分数更有用。</p>
+              <h3>后量子迁移与智能体评测，并行进入公开议程</h3>
+              <p>一边是 NeurIPS 上围绕智能体能否可靠完成任务的评测基础设施，一边是 PQCMigrate-Bench 这类把生产级密码学迁移写成基准的工作。政策层也在同步加压：美国 NSA、CISA 与国家网络总监办公室 12 月 2 日联合发声，要求加快向后量子密码过渡。对学生来说，读懂「评测协议 + 安全迁移」，比只看模型分数更接近工程岗位需求。</p>
               <div class="links">
                 <a href="https://neurips.cc/Conferences/2026" target="_blank" rel="noopener">NeurIPS 2026 官网</a>
-                <a href="https://www.microsoft.com/en-us/research/publication/harbor-adapters-and-harbor-mix-infrastructure-and-a-curated-meta-dataset-for-large-scale-agentic-evaluation/" target="_blank" rel="noopener">Harbor 论文（微软研究院）</a>
-                <a href="https://arxiv.org/abs/2609.04298" target="_blank" rel="noopener">arXiv:2609.04298</a>
+                <a href="https://arxiv.org/abs/2612.06106" target="_blank" rel="noopener">arXiv:2612.06106</a>
+                <a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities" target="_blank" rel="noopener">CISA：密码学与网络安全能力联合声明</a>
               </div>
             </div>
           </article>
@@ -521,10 +521,24 @@
         <div class="tilt-wrap">
           <article class="card glass" data-tilt>
             <div class="shine"></div>
+            <div class="cover"><img src="covers/openclaw.jpg" alt="OpenClaw 仓库的 GitHub 社交预览" /></div>
+            <div class="body">
+              <h3>OpenClaw 发布 v2026.12.2：本地可跑的开源个人智能体</h3>
+              <p>OpenClaw（github.com/openclaw/openclaw）是 MIT 许可的开源 AI 助手，强调在本机/自建环境运行，通过 Gateway 控制面连接消息渠道与可插拔模型提供方；2026 年 12 月 3 日发布 v2026.12.2，仓库星标已超过 39 万。它代表把智能体接到真实工具链、而不是只停在聊天框里的开源路线，适合对照阅读插件架构与本地部署。</p>
+              <div class="links">
+                <a href="https://github.com/openclaw/openclaw" target="_blank" rel="noopener">GitHub：openclaw/openclaw</a>
+                <a href="https://github.com/openclaw/openclaw/releases/tag/v2026.12.2" target="_blank" rel="noopener">Release：v2026.12.2</a>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="tilt-wrap">
+          <article class="card glass" data-tilt>
+            <div class="shine"></div>
             <div class="cover"><img src="covers/deepinfer.jpg" alt="DeepInfer 仓库的 GitHub 社交预览" /></div>
             <div class="body">
               <h3>DeepSeek 开源 DeepInfer：支持英伟达 SM100 与昇腾 950</h3>
-              <p>DeepInfer 是 DeepSeek 用于大规模生产推理的框架开源版，目前支持 DeepSeek-V4.1-Flash，硬件包括 NVIDIA SM100 GPU 和华为昇腾 950 NPU。仓库说明覆盖优化算子、专家并行、异步调度和确定性采样等；完整在线服务还需自备 KV cache 与部分分离式部署组件。2026 年 12 月 1 日仓库仍有运行时与文档更新。适合对照阅读推理引擎，而不是当作「一键部署」模板。</p>
+              <p>DeepInfer 是 DeepSeek 用于大规模生产推理的框架开源版，目前支持 DeepSeek-V4.1-Flash，硬件包括 NVIDIA SM100 GPU 和华为昇腾 950 NPU。仓库说明覆盖优化算子、专家并行、异步调度和确定性采样等；完整在线服务还需自备 KV cache 与部分分离式部署组件。进入 12 月后仓库仍在改运行时：12 月 1 日更新了推理运行时、依赖和文档，12 月 2 日又调整了昇腾 NPU 初始化时的任务队列。适合对照阅读推理引擎，而不是当作「一键部署」模板。</p>
               <div class="links">
                 <a href="https://github.com/deepseek-ai/DeepInfer" target="_blank" rel="noopener">GitHub：deepseek-ai/DeepInfer</a>
               </div>
@@ -537,22 +551,9 @@
             <div class="cover"><img src="covers/open-code-review.jpg" alt="open-code-review 仓库的 GitHub 社交预览" /></div>
             <div class="body">
               <h3>阿里开源 open-code-review：规则流水线加智能体的代码审查</h3>
-              <p>阿里开源的混合架构代码审查工具，把确定性规则流水线与 LLM Agent 结合起来，可给出行级评论，并内置空指针、线程安全、XSS、SQL 注入等多语言规则，兼容 OpenAI 与 Anthropic 接口。GitHub 本周趋势显示该仓库获得较多星标增长。适合作为「后端工程 + 自动化检查」的参考项目。</p>
+              <p>阿里开源的混合架构代码审查工具，把确定性规则流水线与 LLM Agent 结合起来，可给出行级评论，并内置空指针、线程安全、XSS、SQL 注入等多语言规则，兼容 OpenAI 与 Anthropic 接口。截至 12 月 4 日，仓库星标已超过 5.8 万，当天仍有审查循环与模型接入的更新。适合作为「后端工程 + 自动化检查」的参考项目。</p>
               <div class="links">
                 <a href="https://github.com/alibaba/open-code-review" target="_blank" rel="noopener">GitHub：alibaba/open-code-review</a>
-              </div>
-            </div>
-          </article>
-        </div>
-        <div class="tilt-wrap">
-          <article class="card glass" data-tilt>
-            <div class="shine"></div>
-            <div class="cover"><img src="covers/nod.jpg" alt="nod 仓库的 GitHub 社交预览" /></div>
-            <div class="body">
-              <h3>n8n 开源个人智能体 nod：在本地电脑上代办任务</h3>
-              <p>nod 是 n8n 推出的开源个人智能体，可在用户自己的机器上运行、自选模型，在真实网页上处理如催发票、会前准备、取消试用等任务，并在行动前询问用户。它代表了把智能体接到真实电脑环境、而不是只停在聊天框里的一类开源方向。</p>
-              <div class="links">
-                <a href="https://github.com/n8n-io/nod" target="_blank" rel="noopener">GitHub：n8n-io/nod</a>
               </div>
             </div>
           </article>
@@ -569,13 +570,12 @@
         <div class="tilt-wrap">
           <article class="card glass" data-tilt>
             <div class="shine"></div>
-            <div class="cover"><img src="covers/nvidia-nemotron.jpg" alt="英伟达新闻稿配图：开源模型" /></div>
+            <div class="cover"><img src="covers/openai-dots.jpg" alt="OpenAI 配图：把 Dots 带到更多 ChatGPT 用户" /></div>
             <div class="body">
-              <h3>英伟达在华盛顿 GTC 公布 Nemotron 4 等开源模型</h3>
-              <p>12 月 1 日，英伟达在华盛顿特区 GTC 宣布，Nemotron 4 开源模型家族将首先推出面向企业智能体的 Nemotron 4 Super，官方称其在智能体任务上可把生成速度提升约 5 倍，计划 2027 年初上市。同期还公布了可后训练的 Nemotron 3.5 Decision，以及机器人、自动驾驶和医疗方向的开源模型。公开讨论的焦点是：开源权重会把更多价值转向算力和工程，而不仅是封闭模型本身。</p>
+              <h3>OpenAI 把 Dots 扩展到 ChatGPT Plus 全球用户</h3>
+              <p>12 月 2 日，OpenAI 宣布把 Dots 带到全球的 ChatGPT Plus，并把 Pro、Business Standard 与 Business Premium 的可用范围扩到欧洲经济区、英国和瑞士。Dots 是会主动接手持续事务的个人助手，在 ChatGPT Enterprise 上默认开启。它把聊天产品从「问一句答一句」推进到可在用户已有的应用和网站上代办事务。</p>
               <div class="links">
-                <a href="https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries" target="_blank" rel="noopener">英伟达新闻稿</a>
-                <a href="https://x.com/i/trending/2127732162988540094" target="_blank" rel="noopener">X 上的公开讨论</a>
+                <a href="https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/" target="_blank" rel="noopener">OpenAI：把 Dots 带到更多用户</a>
               </div>
             </div>
           </article>
@@ -583,13 +583,13 @@
         <div class="tilt-wrap">
           <article class="card glass" data-tilt>
             <div class="shine"></div>
-            <div class="cover"><img src="covers/nvidia-space.jpg" alt="英伟达新闻稿配图：轨道计算" /></div>
+            <div class="cover"><img src="covers/gemini-4-live.jpg" alt="Google 博客配图：Gemini 4 Live 与 Live Translate" /></div>
             <div class="body">
-              <h3>英伟达与 SpaceX 合作把 Vera Rubin 算力送上轨道</h3>
-              <p>同日英伟达宣布与 SpaceX 联合设计轨道计算基础设施 Kyber Galaxy，把 Vera Rubin NVL72 做成可上星的加速计算平台，用于在轨数据处理和面向地球的地理空间智能。英伟达强调近地轨道可利用太阳能和辐射散热；SpaceX 方面则将其与星舰重复使用、更大规模把算力送入轨道联系在一起。这是把数据中心扩展到地球之外的一次公开落子。</p>
+              <h3>Google 发布 Gemini 4 Live 与实时翻译，并把 Tasks 免费扩到更多地区</h3>
+              <p>12 月 2 日，Google 发布 Gemini 4 Live 与 Gemini 4 Live Translate，用于更快的实时语音，以及 70 余种语言的同声翻译。官方称相对上一代，首段音频等待缩短到原来的三分之一以下，并已开始进入 Gemini 应用，同步向 Search、Google Translate 与 Meet 铺开。同日，Gemini Tasks 向 190 个国家和地区的 18 岁以上用户免费开放（不含欧洲经济区、瑞士、英国和尼日利亚），可在对话旁切换为任务模式，把简报、检索和文件整理交给后台执行。</p>
               <div class="links">
-                <a href="https://nvidianews.nvidia.com/news/nvidia-launches-vera-rubin-nvl72-space-computing-platform-in-partnership-with-spacex" target="_blank" rel="noopener">英伟达新闻稿</a>
-                <a href="https://x.com/i/trending/2127713801541951995" target="_blank" rel="noopener">X 上的公开讨论</a>
+                <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/" target="_blank" rel="noopener">Google 博客：Gemini 4 Live</a>
+                <a href="https://gemini.google/overview/productivity/" target="_blank" rel="noopener">Gemini Tasks</a>
               </div>
             </div>
           </article>
@@ -597,13 +597,13 @@
         <div class="tilt-wrap">
           <article class="card glass" data-tilt>
             <div class="shine"></div>
-            <div class="cover"><img src="covers/amazon-ergo.jpg" alt="亚马逊 Ergo 官方介绍配图" /></div>
+            <div class="cover"><img src="covers/pqc-cisa.jpg" alt="CISA 标志与 12 月 2 日联合声明" /></div>
             <div class="body">
-              <h3>亚马逊发布开源权重模型 Ergo，强调可自托管的企业智能体</h3>
-              <p>12 月 1 日，亚马逊正式介绍 Ergo：一个面向软件工程和智能体工作流的开源权重模型，官方介绍为 1.1 万亿参数的混合专家模型，激活约 550 亿参数，上下文长度 100 万 token，可在 Amazon Bedrock 使用，也可在 Hugging Face 下载，并由 SGLang 与 vLLM 提供自托管支持。公开讨论把它看作云厂商用开放权重、把智能体送进企业生产环境的一步。</p>
+              <h3>美国 NSA、CISA 与国家网络总监办公室联合发声，敦促加快后量子迁移</h3>
+              <p>12 月 2 日，国家网络总监办公室、NSA 与 CISA 联合发布声明，谈及前沿模型在数学问题上的新进展及其对现用密码体系的影响。声明写明，与相关技术公司会商后的当前评估是：这些进展尚未构成即时、普遍的威胁；同时要求产业与政府加快升级数字基础设施，并延续行政令所推动的后量子密码过渡。同日 NSA 另发新闻稿，建议国家安全系统的所有者、运营方和供应商立即加速转向后量子密码。</p>
               <div class="links">
-                <a href="https://www.aboutamazon.com/amazon-ergo" target="_blank" rel="noopener">亚马逊官方介绍</a>
-                <a href="https://huggingface.co/Amazon-FMR/Ergo-mxfp8" target="_blank" rel="noopener">Hugging Face：Amazon-FMR/Ergo-mxfp8</a>
+                <a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities" target="_blank" rel="noopener">CISA：密码学与网络安全能力联合声明</a>
+                <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" target="_blank" rel="noopener">NSA：建议立即转向后量子密码</a>
               </div>
             </div>
           </article>
@@ -644,8 +644,8 @@
             <div class="shine"></div>
             <div class="cover"><img src="covers/jobs.jpg" alt="就业趋势封面" /></div>
             <div class="body">
-              <h3>毕业生供给继续扩大，青年失业率 10 月连续回落</h3>
-              <p>2026 届全国普通高校毕业生规模预计 1270 万人，同比增加 48 万人。教育部尚未对外公布该届全国毕业去向落实率汇总数。劳动力市场方面，2026 年 11 月的官方月度失业率尚未发布，以下仍为 10 月最新口径。2026 年 10 月全国城镇调查失业率为 5.1%，比上月下降 0.1 个百分点；不含在校生的 16–24 岁城镇劳动力失业率为 17.2%，比上月下降 0.8 个百分点，已连续两个月回落。后一口径剔除在校学生，更接近已进入劳动力市场的青年情况。</p>
+              <h3>毕业生供给继续扩大，11 月官方失业率仍未公布</h3>
+              <p>2026 届全国普通高校毕业生规模预计 1270 万人，同比增加 48 万人。教育部尚未对外公布该届全国毕业去向落实率汇总数。本期覆盖 12 月 2 日至 5 日，核对时 2026 年 11 月的官方月度失业率仍未发布，以下仍为 10 月最新口径。2026 年 10 月全国城镇调查失业率为 5.1%，比上月下降 0.1 个百分点；不含在校生的 16–24 岁城镇劳动力失业率为 17.2%，比上月下降 0.8 个百分点，已连续两个月回落。后一口径剔除在校学生，更接近已进入劳动力市场的青年情况。</p>
               <div class="links">
                 <a href="https://education.news.cn/20251120/0b6555b37e694cbcb00208581b5141f6/c.html" target="_blank" rel="noopener">新华网：2026届规模预计1270万人</a>
                 <a href="http://www.moe.gov.cn/jyb_xwfb/s5147/202606/t20260615_1440719.html" target="_blank" rel="noopener">教育部转载：6月仍沿用1270万口径</a>
