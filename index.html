@@ -447,13 +447,40 @@
         <div class="tilt-wrap">
           <article class="card glass" data-tilt>
             <div class="shine"></div>
-            <div class="cover"><img src="covers/nvidia-nemotron.jpg" alt="NVIDIA 在 NeurIPS 展示的开放模型配图" /></div>
+            <div class="cover"><img src="covers/neurips-2026.jpg" alt="NeurIPS 官方标志" /></div>
             <div class="body">
-              <h3>NVIDIA：Nemotron-Cascade 获 NeurIPS 2026 最佳论文奖</h3>
-              <p>12 月 7 日，NVIDIA 官方博客写道，其研究人员凭借 Nemotron-Cascade 获得 NeurIPS 最佳论文奖。这篇工作用级联强化学习（Cascade RL）按领域分阶段训练，而不是把不同领域混在一次训练里。博客称，140 亿参数模型在代码基准上超过其教师模型 DeepSeek-R1-0528，并在 2025 年国际信息学奥林匹克达到银牌水平；模型和训练数据已在 Hugging Face 开放。它把「通用推理模型怎么分阶段练」写成了可复现的训练路线，也说明顶会奖励的不只是更大的参数量。</p>
+              <h3>NeurIPS 2026 官方公布五篇最佳论文</h3>
+              <p>12 月 8 日，NeurIPS 官方博客公布今年五篇最佳论文和四篇最佳论文提名。主赛道的四篇最佳论文是：《Geometry-Aware Similarity Metrics for Neural Representations on Riemannian and Statistical Manifolds》，提出沿表示流形本身测量距离的相似性分析；《Nemotron-Cascade: Scaling Cascaded Reinforcement Learning for General-Purpose Reasoning Models》，用级联强化学习按领域分阶段训练推理模型；《Scale-Sensitive Shattering: Learnability and Evaluability at Optimal Scale》，解决了一个自 20 世纪 90 年代悬而未决的实值函数类可学习性问题；《Targeted Review for AI-Assisted Biodiversity Surveys: Active Continuous-Score Occupancy Modeling》，按专家复核预期能改进物种分布估计的程度来挑选需要人工检查的观测。评估与数据集赛道的最佳论文是《MOVEBENCH: A Benchmark for Global-Scale Wildlife Movement Forecasting》，汇集 110 个物种、800 多只动物的 260 万条 GPS 观测和 160 个环境变量。NVIDIA 曾在 12 月 7 日的官方博客中称 Nemotron-Cascade 获得最佳论文奖，这份官方名单确认它是主赛道四篇最佳论文之一。</p>
               <div class="links">
-                <a href="https://blogs.nvidia.com/blog/neurips-open-models-research/" target="_blank" rel="noopener">NVIDIA 博客：NeurIPS 开放模型</a>
-                <a href="https://arxiv.org/abs/2512.13607" target="_blank" rel="noopener">arXiv:2512.13607</a>
+                <a href="https://blog.neurips.cc/2026/12/08/neurips-2026-best-paper-awards/" target="_blank" rel="noopener">NeurIPS 博客：2026 最佳论文</a>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="tilt-wrap">
+          <article class="card glass" data-tilt>
+            <div class="shine"></div>
+            <div class="cover"><img src="covers/ai2-olmo.jpg" alt="Ai2 与 Google Cloud：训练下一代 Olmo" /></div>
+            <div class="body">
+              <h3>Ai2 在 NeurIPS 预览下一代 Olmo：726 亿参数 MoE，用 Google Cloud TPU 训练</h3>
+              <p>12 月 10 日，Ai2 发布博客介绍与 Google Cloud 合作预训练的下一代 Olmo。这是一个混合专家（MoE）模型，总参数 726 亿，每个 token 激活 41 亿；使用一组 3,072 颗 Cloud TPU v4 芯片，在 17.8 天内完成 14 万亿 token 的预训练。Ai2 称，初步评测中它与 Olmo 3 32B 持平或更好，训练算力约少 70%。后训练仍在进行，开放权重、数据和代码的发布时间目标是 2027 年初。它延续了 Olmo 从权重到数据、代码全部开放的路线，也展示了非英伟达硬件训练开放大模型的可行性。</p>
+              <div class="links">
+                <a href="https://allenai.org/blog/google-cloud-neurips" target="_blank" rel="noopener">Ai2 博客：Training the next Olmo</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      
+        <div class="tilt-wrap">
+          <article class="card glass" data-tilt>
+            <div class="shine"></div>
+            <div class="cover"><img src="covers/ling.png" alt="蚂蚁百灵 Ling-3.2-flash 的 Hugging Face 页面" /></div>
+            <div class="body">
+              <h3>蚂蚁百灵开源 Ling-3.2-flash：5600 亿参数原生多模态模型</h3>
+              <p>智东西 12 月 8 日报道，蚂蚁百灵当天开源原生多模态模型 Ling-3.2-flash：总参数 5600 亿，每个 token 激活 250 亿，原生支持 100 万 token 上下文，采用 7∶1 混合注意力架构。报道援引第三方评测机构 Artificial Analysis 的智能指数，该模型得 33 分，较前代 Ling-3.1-flash-1019 提升 3 分，领先 DeepSeek V4.1 Flash 1017 等模型。模型已在 Hugging Face 与魔搭社区开源，采用 MIT 许可，并获 vLLM 与 SGLang 首日适配。</p>
+              <div class="links">
+                <a href="https://huggingface.co/inclusionAI/Ling-3.2-flash" target="_blank" rel="noopener">Hugging Face：inclusionAI/Ling-3.2-flash</a>
+                <a href="https://www.zhidx.com/p/618231.html" target="_blank" rel="noopener">智东西报道</a>
               </div>
             </div>
           </article>
@@ -472,8 +499,8 @@
             <div class="shine"></div>
             <div class="cover"><img src="covers/neurips-2026.jpg" alt="NeurIPS 官方标志" /></div>
             <div class="body">
-              <h3>NeurIPS 2026 已在悉尼开幕，主会安排在 12 月 8–10 日</h3>
-              <p>第 40 届 NeurIPS 主会场在悉尼国际会议中心，会期为 2026 年 12 月 6 日至 12 日，亚特兰大和巴黎设有分会场。悉尼日程里，12 月 6 日是展览日，12 月 7 日是教程日，主会为 12 月 8 日至 10 日，研讨会和竞赛在 12 月 11 日至 12 日。本期核对时，会议已经开始，主会日程就在眼前。</p>
+              <h3>NeurIPS 2026 悉尼主会 12 月 8–10 日举行，研讨会和竞赛在 12 月 11–12 日</h3>
+              <p>第 40 届 NeurIPS 主会场在悉尼国际会议中心，会期为 2026 年 12 月 6 日至 12 日，亚特兰大和巴黎设有分会场。悉尼日程里，12 月 6 日是展览日，12 月 7 日是教程日，主会为 12 月 8 日至 10 日，研讨会和竞赛在 12 月 11 日至 12 日。本期核对时（12 月 11 日晨），悉尼主会已结束，研讨会和竞赛今天开始。</p>
               <div class="links">
                 <a href="https://neurips.cc/Conferences/2026" target="_blank" rel="noopener">NeurIPS 2026 官网</a>
                 <a href="https://nips.cc/Conferences/2026/Dates" target="_blank" rel="noopener">NeurIPS 2026 日程</a>
@@ -486,10 +513,10 @@
             <div class="shine"></div>
             <div class="cover"><img src="covers/conference.jpg" alt="学术会议封面" /></div>
             <div class="body">
-              <h3>NeurIPS 公布 2026 年 Sejnowski-Hinton 奖，授予弹性权重巩固论文</h3>
-              <p>12 月 7 日，NeurIPS 官方博客宣布，2026 年 Sejnowski-Hinton 奖授予 Kirkpatrick 等人 2017 年发表于美国国家科学院院刊的论文《Overcoming catastrophic forgetting in neural networks》。该文提出弹性权重巩固（EWC）：用 Fisher 信息估计每个权重对旧任务的重要性，限制重要权重被改动，从而减轻顺序学习中的灾难性遗忘。博客称该文被引用超过 5 万次，并成为持续学习研究中的常用基线。这是对经典工作长期影响的确认，不是本周新论文。</p>
+              <h3>最佳论文提名关注评测设计：改动一个设计选择，简历筛选偏见研究的结论最多有 26% 被翻转</h3>
+              <p>NeurIPS 2026 评估与数据集赛道的两篇最佳论文提名之一是《Are Evaluation Outcomes Artifacts of Design Choices? Evidence from 1,134 Counterfactual Resume Screening Studies》。作者梳理了 40 篇研究 AI 简历筛选偏见的论文，归纳出研究者在设计评测时做出的 46 个选择，并运行了 1,134 个改变这些选择的版本。在部分设定下，只改变一个选择，就能在最多 26% 的情况下翻转原结论。论文提示，比较不同模型或不同研究的评测结果时，需要同时说明评测是怎样设计的。</p>
               <div class="links">
-                <a href="https://blog.neurips.cc/2026/12/07/announcing-the-2026-sejnowski-hinton-prize/" target="_blank" rel="noopener">NeurIPS 博客：2026 Sejnowski-Hinton 奖</a>
+                <a href="https://blog.neurips.cc/2026/12/08/neurips-2026-best-paper-awards/" target="_blank" rel="noopener">NeurIPS 博客：2026 最佳论文</a>
               </div>
             </div>
           </article>
@@ -506,12 +533,12 @@
         <div class="tilt-wrap">
           <article class="card glass" data-tilt>
             <div class="shine"></div>
-            <div class="cover"><img src="covers/strata.png" alt="Strata 仓库的 GitHub 社交预览" /></div>
+            <div class="cover"><img src="covers/magnitude.png" alt="Magnitude 仓库的 GitHub 社交预览" /></div>
             <div class="body">
-              <h3>Strata：在消费级电脑上跑大模型的本地推理引擎</h3>
-              <p>Niko1221/Strata 定位是让大模型在普通电脑上本地运行，提供 Windows、Linux 和 macOS 的一键安装，并称支持 Intel、AMD、NVIDIA 和 Apple 硬件。12 月 7 日的 GitHub 日榜把它排在第一，当天新增星标 1170；截至 12 月 8 日晨核对，仓库星标约 5.6 万。适合对照阅读「消费级硬件上的大模型推理」，而不是当作生产部署方案。</p>
+              <h3>Magnitude：把模型分散到 GPU、内存和固态硬盘的本地推理引擎</h3>
+              <p>magnitudedev/magnitude 是一个开源推理引擎，把模型分散到 GPU、内存和固态硬盘上，让大模型能在日常使用的 Mac 和 PC 上运行，支持 Apple Silicon、NVIDIA、AMD、Intel，甚至只用 CPU。仓库说明称，它可以一键接入 Pi、OpenCode、Hermes、Codex 等编程智能体，并针对本机芯片编译优化内核；采用 Apache 2.0 许可。12 月 10 日的 GitHub 日榜把它排在第一，当天新增星标 1,598；12 月 11 日晨核对，仓库星标约 1.6 万。</p>
               <div class="links">
-                <a href="https://github.com/Niko1221/Strata" target="_blank" rel="noopener">GitHub：Niko1221/Strata</a>
+                <a href="https://github.com/magnitudedev/magnitude" target="_blank" rel="noopener">GitHub：magnitudedev/magnitude</a>
               </div>
             </div>
           </article>
@@ -519,25 +546,12 @@
         <div class="tilt-wrap">
           <article class="card glass" data-tilt>
             <div class="shine"></div>
-            <div class="cover"><img src="covers/openworker.png" alt="OpenWorker 仓库的 GitHub 社交预览" /></div>
+            <div class="cover"><img src="covers/hindsight.png" alt="Hindsight 仓库的 GitHub 社交预览" /></div>
             <div class="body">
-              <h3>OpenWorker：Andrew Ng 的开源桌面 AI 同事</h3>
-              <p>andrewyng/openworker 是一个在本机运行的桌面应用，用来做调研、写作、代码审查，并跨已有工具执行任务；同时提供 Harness SDK，用来搭建自己的智能体桌面或网页应用。仓库说明写明可以自带云端或本地模型（包括 Ollama），并设置智能体权限、决定哪些动作需要用户批准。12 月 7 日它出现在 GitHub 日榜前列，仓库星标约 2.2 万。适合看本地智能体如何处理权限和审批边界。</p>
+              <h3>Hindsight：让智能体随时间学习的记忆系统</h3>
+              <p>hindsightai/hindsight 定位为智能体记忆系统，强调让智能体不只是记住对话历史，而是随时间学习。仓库说明称它提供 retain、recall、reflect 等记忆操作，并可通过服务端、客户端、MCP 或嵌入方式接入智能体；项目采用 MIT 许可。12 月 10 日的 GitHub 日榜上它当天新增星标 1,573；12 月 11 日晨核对，仓库星标约 7.0 万。适合了解长期记忆如何进入智能体的工程实现。</p>
               <div class="links">
-                <a href="https://github.com/andrewyng/openworker" target="_blank" rel="noopener">GitHub：andrewyng/openworker</a>
-              </div>
-            </div>
-          </article>
-        </div>
-        <div class="tilt-wrap">
-          <article class="card glass" data-tilt>
-            <div class="shine"></div>
-            <div class="cover"><img src="covers/chrome-devtools-mcp.png" alt="chrome-devtools-mcp 仓库的 GitHub 社交预览" /></div>
-            <div class="body">
-              <h3>Chrome DevTools MCP：让编程智能体检查和操作真实浏览器</h3>
-              <p>ChromeDevTools/chrome-devtools-mcp 是 Chrome 团队的开源项目，把 Chrome DevTools 以 Model Context Protocol 服务器和命令行工具的形式交给编程智能体，用于性能追踪、网络请求分析、截图、控制台检查和基于 Puppeteer 的浏览器自动化。仓库在 12 月 7 日仍有推送，星标约 6.2 万，同日也在 GitHub 日榜上。它代表把浏览器调试能力标准化地接到智能体工具链，适合做前端和自动化方向的参考。</p>
-              <div class="links">
-                <a href="https://github.com/ChromeDevTools/chrome-devtools-mcp" target="_blank" rel="noopener">GitHub：ChromeDevTools/chrome-devtools-mcp</a>
+                <a href="https://github.com/hindsightai/hindsight" target="_blank" rel="noopener">GitHub：hindsightai/hindsight</a>
               </div>
             </div>
           </article>
@@ -554,12 +568,13 @@
         <div class="tilt-wrap">
           <article class="card glass" data-tilt>
             <div class="shine"></div>
-            <div class="cover"><img src="covers/pqc-cisa.jpg" alt="后量子密码相关公开声明配图" /></div>
+            <div class="cover"><img src="covers/nvidia-compliance.jpg" alt="黄仁勋在国会山出席听证的资料图" /></div>
             <div class="body">
-              <h3>OpenAI 与 Anthropic 联合声明：未发布模型发现部分互联网密码学弱点</h3>
-              <p>12 月 5 日，OpenAI 与 Anthropic 发表联合声明：两家在测试未发布模型时，分别发现保护互联网的部分密码学存在弱点；这些弱点在底层数学里一直存在，不影响 NIST 的后量子标准，也不构成对公众的即时威胁。两家称已向美国政府报告，政府在 12 月 2 日的公告中提及这些发现。它们支持加快转向后量子密码，并把自家系统的迁移从数年后提前到 2027 年上半年，关键系统更早；方法和确切发现时间线不予公开。</p>
+              <h3>英伟达提出海外 AI 系统“端到端合规”交付，延迟季报披露出口管制罚款风险</h3>
+              <p>12 月 10 日，英伟达 CEO 黄仁勋在美国众议院情报委员会闭门简报的开场陈述中说，公司将采用“端到端合规业务模式”交付 AI 基础设施：向云服务商提供完整计算机系统，在使用期间保留系统所有权，要求云服务商披露全部最终用户，并实地检查设备；美国以外的新云客户还须使用其开源监控软件 Fleet intelligence。此前一天，英伟达提交了延迟的季度报告。路透社报道，公司称正在审查涉及一名未具名台湾客户的部分受控产品交付，认为相关出口管制罚款或处罚“合理可能”发生且“可能重大”，但无法估计金额；美国证监会、司法部和商务部等也在调查相关事项。</p>
               <div class="links">
-                <a href="https://openai.com/index/joint-statement-recent-advances-cryptography/" target="_blank" rel="noopener">OpenAI：与 Anthropic 的联合声明</a>
+                <a href="https://techcrunch.com/2026/12/10/here-is-jensen-huangs-plan-to-stop-nvidia-chip-diversion/" target="_blank" rel="noopener">TechCrunch：黄仁勋的合规方案</a>
+                <a href="https://www.reuters.com/5f374b32b07b/world/china/nvidia-files-delayed-quarterly-report-governance-china-chip-scrutiny-mounts-2026-12-09/" target="_blank" rel="noopener">路透社：英伟达延迟季报</a>
               </div>
             </div>
           </article>
@@ -567,12 +582,12 @@
         <div class="tilt-wrap">
           <article class="card glass" data-tilt>
             <div class="shine"></div>
-            <div class="cover"><img src="covers/pqc-agenda.jpg" alt="密码学研究与监管议题配图" /></div>
+            <div class="cover"><img src="covers/gemini-agent.png" alt="Google 企业版 Gemini 智能体界面示意" /></div>
             <div class="body">
-              <h3>路透：NSA 考虑限制 AI 密码学研究，三家实验室已应要求暂停相关工作</h3>
-              <p>路透社 12 月 6 日援引两名知情人士报道，美国国家安全局正在考虑对 AI 公司的密码学研究施加更严格限制。可能的措施包括：要求从事敏感密码学工作的 AI 行业人员取得美国政府安全许可，限制商业 AI 用户发现加密算法弱点的能力，以及让 NSA 优先看到重大的 AI 辅助破译发现。报道称，Google、OpenAI 和 Anthropic 已应 NSA 要求暂停 AI 驱动的密码学研究。这些方案是否会成为正式要求、如何执行，报道称尚不清楚。</p>
+              <h3>Google 企业版 Gemini 智能体全球开放，可接入 OpenAI 与 Anthropic 模型</h3>
+              <p>12 月 9 日，Google CEO 桑达尔·皮查伊宣布，企业版 Gemini 智能体在网页和移动端向全球扩展。它直接嵌入 Google Workspace，包括 Gmail 的 AI 收件箱，并连接 Jira、Microsoft 365、Salesforce、ServiceNow、Slack 等。新推出的“minis”是可定制的同事型智能体，个人 mini 和团队 mini 可承担入职、每周管道报告等重复性协调工作。皮查伊写道，管理员可以在平台内同时纳入 Anthropic、OpenAI 和 Google 的模型。</p>
               <div class="links">
-                <a href="https://www.japantimes.co.jp/business/2026/12/07/tech/us-nsa-restrictions-ai-cryptography/" target="_blank" rel="noopener">日本时报转载路透：NSA 考虑限制 AI 密码学研究</a>
+                <a href="https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/" target="_blank" rel="noopener">Google 官方博客</a>
               </div>
             </div>
           </article>
@@ -580,12 +595,26 @@
         <div class="tilt-wrap">
           <article class="card glass" data-tilt>
             <div class="shine"></div>
-            <div class="cover"><img src="covers/nvidia-space.jpg" alt="航天相关封面" /></div>
+            <div class="cover"><img src="covers/anthropic-crypto.jpg" alt="Anthropic 密码分析防护更新配图" /></div>
             <div class="body">
-              <h3>天问二号首次成功开展小行星采样</h3>
-              <p>新华社 12 月 5 日 16 时 23 分报道，记者从国家航天局获悉，天问二号探测器于 12 月 5 日对小行星 2016 HO3 实施首次采样，成功获取小行星样品。探测器通过自主导航与控制，完成与小行星转动速度、姿态的匹配和采样区对准，竖直下降并高精度接触采样区，使用激励采样装置获取样品后顺利复飞。后续任务将在 2027 年 4 月启程返回地球前，在确保探测器安全的前提下继续采样和科学探测。</p>
+              <h3>Anthropic 更新使用政策：禁止用 Claude 开发破解常用密码学的新方法</h3>
+              <p>12 月 8 日，Anthropic 宣布扩展网络安全防护并更新使用政策：禁止使用 Claude 开发新的或改进的方法，去破解现实系统中广泛使用的密码学，或求解其安全性所依赖的数学问题。扩展防护已在 Claude Opus 5.5、Fable 5.2 和 Mythos 5.2 上线，适用于包括网络安全验证计划用户在内的全部客户。公司说明，这些变化不针对给应用加加密、开发非密码学的量子算法或修复密码学代码缺陷，但可能误拦部分设计新密码方案的工作。</p>
               <div class="links">
-                <a href="http://www.xinhuanet.com/tech/20261205/018331fc9687437bbcad260d1dc86e8c/c.html" target="_blank" rel="noopener">新华社：天问二号首次成功开展小行星采样</a>
+                <a href="https://claude.com/changelog/cyber-safeguards-cryptanalysis" target="_blank" rel="noopener">Anthropic：使用政策与密码分析防护更新</a>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="tilt-wrap">
+          <article class="card glass" data-tilt>
+            <div class="shine"></div>
+            <div class="cover"><img src="covers/google-quantum.jpg" alt="Google Quantum AI 量子计算机相关配图" /></div>
+            <div class="body">
+              <h3>Google Quantum AI 与 MIT 签署首个商业本地部署量子计算机协议</h3>
+              <p>12 月 9 日，Google Quantum AI 宣布与 MIT 签署其首个商业本地部署量子计算协议。MIT 购买专用的本地量子计算系统访问权，由 Google Quantum AI 在 MIT 新建的 Quantum Systems Laboratory 建设、部署、运营并持续支持。Google 称安装将于明年开始；MIT 新闻办公室称，系统预计在 2028 年该实验室启用后可供使用。双方未披露价格。这是 Google 首次把自家量子计算机部署到大学实验室。</p>
+              <div class="links">
+                <a href="https://blog.google/innovation-and-ai/models-and-research/quantum-computing/google-quantum-computer-mit/" target="_blank" rel="noopener">Google 官方博客</a>
+                <a href="https://news.mit.edu/2026/mit-site-google-quantum-computer-new-quantum-systems-laboratory-1209" target="_blank" rel="noopener">MIT News</a>
               </div>
             </div>
           </article>
@@ -626,10 +655,10 @@
             <div class="shine"></div>
             <div class="cover"><img src="covers/jobs.jpg" alt="就业趋势封面" /></div>
             <div class="body">
-              <h3>教育部部署 2027 届就业工作，11 月官方失业率仍未公布</h3>
-              <p>教育部网站 12 月 7 日刊发消息：教育部日前印发《关于做好 2027 届全国普通高校毕业生就业工作的通知》，要求坚持扩容量与提质量并重，一体推进拓渠道、优服务、强帮困、促适配。通知提出建设重点产业链人才供需对接联合体、加大人工智能「微专业」布点，并开展人工智能对不同行业及学科专业毕业生就业影响的评估。供给方面，新华社 11 月 19 日报道，2027 届全国普通高校毕业生规模预计 1299 万人。本期覆盖 12 月 5 日至 8 日，核对时 2026 年 11 月的官方月度失业率仍未发布。已公布的最新口径仍是 2026 年 10 月：全国城镇调查失业率 5.1%，不含在校生的 16–24 岁城镇劳动力失业率 17.2%。</p>
+              <h3>16 部门开展服务业发展促就业行动，点名软件、智能体与大模型应用岗位</h3>
+              <p>中国就业网 2026 年 12 月 9 日刊发《人力资源社会保障部等16部门关于开展服务业发展促就业行动的通知》。通知提出着力推进生产性服务业转型升级、促进生活性服务业多元发展；在软件和信息服务方面，要求深入实施“人工智能+软件”专项行动，扩大智能编程、基础软件和工业软件研发、大数据分析、网络安全防护等领域用工需求，以智能体软件、智能服务等新业态拓展就业空间，并鼓励开发数据标注、大模型应用、数智化转型服务、算力管理等岗位。供给方面，新华社 11 月 19 日报道，2027 届全国普通高校毕业生规模预计 1299 万人。本期覆盖 12 月 8 日至 11 日，核对时 2026 年 11 月的官方月度失业率仍未发布。已公布的最新口径仍是 2026 年 10 月：全国城镇调查失业率 5.1%，不含在校生的 16–24 岁城镇劳动力失业率 17.2%。</p>
               <div class="links">
-                <a href="http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202612/t20261207_1461215.html" target="_blank" rel="noopener">教育部：部署做好2027届就业工作</a>
+                <a href="https://chinajob.mohrss.gov.cn/c/2026-12-09/659576.shtml" target="_blank" rel="noopener">中国就业网：16部门服务业发展促就业行动通知</a>
                 <a href="https://www.news.cn/politics/20261119/f1f0de4fff3641cd9501d5118322579f/c.html" target="_blank" rel="noopener">新华网：2027届规模预计1299万人</a>
                 <a href="https://www.stats.gov.cn/sj/zxfb/202611/t20261116_1965844.html" target="_blank" rel="noopener">国家统计局：10月城镇调查失业率5.1%</a>
                 <a href="https://www.thepaper.cn/newsDetail_forward_34503433" target="_blank" rel="noopener">澎湃新闻：16–24岁失业率17.2%</a>
